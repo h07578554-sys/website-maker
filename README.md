@@ -16,7 +16,7 @@ The GitHub Pages workflow in .github/workflows/pages.yml deploys the project roo
 
 The project can also be uploaded to a static host such as Cloudflare Pages or Netlify, using the project root as the publish directory.
 
-The supplied hero reference and logo live in assets/. Keep those paths intact when deploying.
+The supplied hero reference and logo live in `assets/`. The hero uses `assets/webnexa-hero-clean.png`, a lossless cleaned version of the supplied 1280×720 reference with the five baked-in service badges removed so the animated HTML badges are the only copies. The image stays close to its source size on desktop and scales proportionally on smaller screens.
 
 ## Updating business details
 
@@ -26,12 +26,12 @@ Update the visible usernames and contact labels in index.html if a profile name 
 
 ## Updating packages and content
 
-Service descriptions, prices, package inclusions and the privacy policy are in index.html and privacy.html. Update both the price and package details together when the offer changes. The site currently presents the Professional Website and Premium 3D Website packages.
+Service descriptions, prices and package inclusions are in index.html. The package enquiry details and message templates are in site-config.js. Update both together when an offer changes. The site currently presents the Professional Website and Premium 3D Website packages.
 
 ## Portfolio
 
-The portfolio project is configured in site-config.js. The matching project preview and label are in the Portfolio section in index.html. The iframe loads the actual live demo when a visitor reaches that section; the adjacent button opens the project in a new tab.
+The live demonstration URL is configured in site-config.js. The Portfolio section uses a branded static preview so the demo's separate project branding does not appear in the page; its Explore Live Demo button opens the configured demonstration in a new tab.
 
 ## Contact
 
-WhatsApp buttons use the three prefilled messages in site-config.js. Social profile links open in a new tab with noopener noreferrer; email links open the visitor's configured email application.
+General WhatsApp buttons use the prefilled message in site-config.js. Pricing buttons open a package-aware enquiry dialog with the email and WhatsApp drafts for the selected package. Social profile links open in a new tab with noopener noreferrer; email links open the visitor's configured email application.

@@ -13,16 +13,49 @@
     const destination = destinations[link.getAttribute("data-site-link")];
     if (destination) link.href = destination;
   });
-  document.querySelectorAll("[data-site-src]").forEach((element) => {
-    const destination = destinations[element.getAttribute("data-site-src")];
-    if (destination) element.src = destination;
-  });
   document.querySelectorAll("[data-wa-message]").forEach((link) => {
     const message = config.whatsappMessages[link.getAttribute("data-wa-message")];
     if (message) link.href = "https://wa.me/" + config.whatsappNumber + "?text=" + encodeURIComponent(message);
   });
   const year = document.querySelector("[data-current-year]");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  const enquiryDialog = document.getElementById("enquiry-dialog");
+  const selectedPackage = enquiryDialog && enquiryDialog.querySelector("[data-selected-package]");
+  const emailLink = enquiryDialog && enquiryDialog.querySelector("[data-enquiry-email]");
+  const whatsappLink = enquiryDialog && enquiryDialog.querySelector("[data-enquiry-whatsapp]");
+  let enquiryTrigger = null;
+  if (enquiryDialog && selectedPackage && emailLink && whatsappLink) {
+    const closeEnquiry = () => {
+      if (enquiryDialog.open) enquiryDialog.close();
+    };
+
+    enquiryDialog.querySelectorAll("[data-package]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const packageDetails = config.packages && config.packages[trigger.dataset.package];
+        if (!packageDetails) return;
+        enquiryTrigger = trigger;
+        selectedPackage.textContent = "Selected Package: " + packageDetails.name + " — " + packageDetails.price + ".";
+        const emailParameters = new URLSearchParams({
+          subject: packageDetails.emailSubject,
+          body: packageDetails.emailBody
+        });
+        emailLink.href = "mailto:" + config.businessEmail + "?" + emailParameters.toString();
+        whatsappLink.href = "https://wa.me/" + config.whatsappNumber + "?text=" + encodeURIComponent(packageDetails.whatsappMessage);
+        enquiryDialog.showModal();
+        const closeButton = enquiryDialog.querySelector("[data-enquiry-close]");
+        if (closeButton) closeButton.focus();
+      });
+    });
+
+    enquiryDialog.querySelector("[data-enquiry-close]")?.addEventListener("click", closeEnquiry);
+    enquiryDialog.addEventListener("click", (event) => {
+      if (event.target === enquiryDialog) closeEnquiry();
+    });
+    enquiryDialog.addEventListener("close", () => {
+      if (enquiryTrigger) enquiryTrigger.focus();
+    });
+  }
 
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".primary-nav");
