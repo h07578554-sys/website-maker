@@ -30,7 +30,7 @@
       if (enquiryDialog.open) enquiryDialog.close();
     };
 
-    enquiryDialog.querySelectorAll("[data-package]").forEach((trigger) => {
+    document.querySelectorAll("[data-package]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
         const packageDetails = config.packages && config.packages[trigger.dataset.package];
         if (!packageDetails) return;
